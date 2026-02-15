@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quick Check-in</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #2c3e50, #34495e); /* soft gradient */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+      color: #f0f0f0; /* soft warm white */
+      transition: background 0.5s ease;
+    }
+
+    .box {
+      max-width: 340px;
+      text-align: center;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+      padding: 20px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.3); /* subtle overlay for text */
+    }
+
+    .fade-out {
+      opacity: 0;
+    }
+
+    button {
+      margin: 12px 6px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    .primary {
+      background: #ecf0f1;
+      color: #2c3e50;
+    }
+
+    .secondary {
+      background: #95a5a6;
+      color: #2c3e50;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+    }
+
+    button:active {
+      transform: scale(0.97);
+      box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+    }
+
+    p {
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="box">
+    <p id="text">
+      Hey… it’s me again.<br>
+      Just wanted to check in.
+    </p>
+
+    <div id="buttons">
+      <button class="primary" onclick="next('ok')">Okay</button>
+      <button class="secondary" onclick="next('notnow')">Not now</button>
+    </div>
+  </div>
+
+<script>
+  const box = document.getElementById("box");
+  const text = document.getElementById("text");
+  const buttons = document.getElementById("buttons");
+
+  function changeContent(newText, newButtons) {
+    box.classList.add("fade-out");
+
+    setTimeout(() => {
+      text.innerHTML = newText;
+      buttons.innerHTML = newButtons;
+      box.classList.remove("fade-out");
+    }, 500);
+  }
+
+  function next(choice) {
+
+    if (choice === "notnow") {
+      changeContent(
+        "That’s okay.<br>I respect that. No pressure at all.",
+        ""
+      );
+    }
+
+    if (choice === "ok") {
+      changeContent(
+        "Do you want to talk about us?",
+        `
+        <button class="primary" onclick="next('yes')">Yes</button>
+        <button class="secondary" onclick="next('no')">No</button>
+        `
+      );
+    }
+
+    if (choice === "yes") {
+      changeContent(
+        "Thanks. I really appreciate it♥️I miss us baby.,I wanna do this right,nitumie ata emoji pale wozap,😭 woiyeee my love,like send anything, if I don't get a reply,nitajua your answer was no😔🔪",
+        `
+        <button class="primary" onclick="next('continue')">Continue</button>
+        <button class="secondary" onclick="next('later')">Later</button>
+        `
+      );
+    }
+
+    if (choice === "no") {
+      changeContent(
+        "I understand.<br>If talking isn’t what you want…",
+        `
+        <button class="primary" onclick="next('friends')">We can just be friends</button>
+        <button class="secondary" onclick="next('space')">I need space</button>
+        `
+      );
+    }
+
+    if (choice === "friends") {
+      changeContent(
+        "That’s okay.<br>I respect that. Just wanted to be honest.",
+        ""
+      );
+    }
+
+    if (choice === "space") {
+      changeContent(
+        "I hear you.<br>I’ll give you that.",
+        ""
+      );
+    }
+
+    if (choice === "continue") {
+      changeContent(
+        "That’s all I wanted to say.<br>Thanks for hearing me out.",
+        ""
+      );
+    }
+
+    if (choice === "later") {
+      changeContent(
+        "That’s fine.<br>Whenever you’re ready.",
+        ""
+      );
+    }
+  }
+</script>
+
+</body>
+</html>
